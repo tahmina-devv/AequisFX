@@ -1,0 +1,1460 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+<title>Aequis FX — Enterprise-Grade Global Money Transfers</title>
+<meta name="title" content="Aequis FX — Enterprise-Grade Global Money Transfers" />
+<meta name="description" content="Institutional-grade cross-border money transfer platform simulation. Mid-market rates, 0.28% flat fee, 140+ countries, 38 currencies." />
+<meta name="keywords" content="fintech, money transfer, foreign exchange, FX, treasury, cross-border payments, mid-market rates" />
+<meta name="author" content="Aequis FX" />
+<meta name="theme-color" content="#10B981" />
+
+<meta property="og:type" content="website" />
+<meta property="og:url" content="https://your-project.vercel.app/" />
+<meta property="og:title" content="Aequis FX — Enterprise-Grade Global Money Transfers" />
+<meta property="og:description" content="Institutional-grade cross-border money transfer platform simulation. Mid-market rates, 0.28% flat fee, 140+ countries, 38 currencies." />
+<meta property="og:image" content="https://your-project.vercel.app/og-image.png" />
+<meta property="og:image:width" content="1200" />
+<meta property="og:image:height" content="630" />
+<meta property="og:site_name" content="Aequis FX" />
+
+<meta name="twitter:card" content="summary_large_image" />
+<meta name="twitter:url" content="https://your-project.vercel.app/" />
+<meta name="twitter:title" content="Aequis FX — Enterprise-Grade Global Money Transfers" />
+<meta name="twitter:description" content="Institutional-grade cross-border money transfer platform simulation. Mid-market rates, 0.28% flat fee, 140+ countries, 38 currencies." />
+<meta name="twitter:image" content="https://your-project.vercel.app/og-image.png" />
+
+<link rel="stylesheet" href="./dist/aequis-fx.css" />
+<script defer src="./assets/lucide.min.js"></script>
+<script defer src="./assets/alpine.min.js"></script>
+<link rel="preconnect" href="https://fonts.googleapis.com" />
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+<link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&family=JetBrains+Mono:wght@400;500;600;700&display=swap" rel="stylesheet" />
+
+<style>
+  [x-cloak] { display: none !important; }
+  html { scroll-behavior: smooth; }
+  section { scroll-margin-top: 6rem; }
+  ::selection { background: #10B981; color: #ffffff; }
+
+  @media (min-width: 1024px) {
+    .lg\:pt-\[3\.8rem\] { padding-top: 3.8rem; }
+  }
+
+  ::-webkit-scrollbar { width: 10px; height: 10px; }
+  ::-webkit-scrollbar-track { background: #f1f3f5; }
+  ::-webkit-scrollbar-thumb { background: #10B981; border-radius: 8px; border: 2px solid #f1f3f5; }
+  ::-webkit-scrollbar-thumb:hover { background: #059669; }
+
+  @keyframes marquee { from { transform: translateX(0); } to { transform: translateX(-50%); } }
+  .ticker-track { animation: marquee 42s linear infinite; }
+  .ticker-track:hover { animation-play-state: paused; }
+
+  .premium-card {
+    background: #ffffff;
+    border: 1px solid #dee2e6;
+    border-radius: 16px;
+    box-shadow: 0 1px 2px rgba(15, 23, 42, 0.04), 0 8px 24px rgba(15, 23, 42, 0.08);
+    transition: transform 0.35s cubic-bezier(0.15, 0.85, 0.35, 1), border-color 0.3s ease, box-shadow 0.35s ease;
+  }
+  .premium-card:hover {
+    transform: translateY(-6px);
+    box-shadow: 0 12px 32px rgba(15, 23, 42, 0.10), 0 6px 16px rgba(15, 23, 42, 0.06);
+    border-color: rgba(16, 185, 129, 0.45);
+  }
+
+  .no-scrollbar { scrollbar-width: none; -ms-overflow-style: none; }
+  .no-scrollbar::-webkit-scrollbar { display: none; }
+
+  .glass-header {
+    background: rgba(255, 255, 255, 0.88);
+    backdrop-filter: blur(14px);
+    -webkit-backdrop-filter: blur(14px);
+    border-bottom: 1px solid rgba(222, 226, 230, 0.8);
+    box-shadow: 0 1px 3px rgba(15, 23, 42, 0.06);
+  }
+
+  .reveal { opacity: 0; transform: translateY(28px); transition: opacity 0.7s cubic-bezier(0.2, 0.9, 0.4, 1.1), transform 0.7s ease; }
+  .reveal.in { opacity: 1; transform: none; }
+
+  .chart-tooltip { transition: transform 120ms cubic-bezier(0.4, 0, 0.2, 1); will-change: transform; }
+  .chart-hover { transition: transform 120ms cubic-bezier(0.4, 0, 0.2, 1); }
+  .chart-svg { touch-action: pan-y; }
+
+  input[type="range"] {
+    -webkit-appearance: none; appearance: none;
+    width: 100%; height: 5px; border-radius: 9999px;
+    background: #dee2e6; outline: none;
+  }
+  input[type="range"]::-webkit-slider-thumb {
+    -webkit-appearance: none; appearance: none;
+    width: 18px; height: 18px; border-radius: 9999px;
+    background: #10B981; border: 3px solid #ffffff;
+    box-shadow: 0 0 0 1px #10B981; cursor: pointer;
+  }
+  input[type="range"]::-moz-range-thumb {
+    width: 18px; height: 18px; border-radius: 9999px;
+    background: #10B981; border: 3px solid #ffffff;
+    box-shadow: 0 0 0 1px #10B981; cursor: pointer;
+  }
+
+  select { -webkit-appearance: none; appearance: none; }
+  input[type="number"]::-webkit-outer-spin-button,
+  input[type="number"]::-webkit-inner-spin-button { -webkit-appearance: none; margin: 0; }
+  input[type="number"] { -moz-appearance: textfield; }
+</style>
+</head>
+
+<body class="bg-ink text-primary font-sans antialiased" x-data="page">
+
+  <header class="glass-header fixed top-0 w-full z-40">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 h-16 flex items-center justify-between">
+      <a href="#top" class="flex items-center gap-3 group">
+        <span class="font-sans font-semibold text-lg tracking-tight text-primary">Aequis<span class="text-mint-dim">FX</span></span>
+      </a>
+
+      <nav class="hidden lg:flex items-center gap-8 text-sm font-medium text-secondary">
+        <a href="#products" class="hover:text-mint-dim transition-colors">Products</a>
+        <a href="#rates" class="hover:text-mint-dim transition-colors">Exchange Rates</a>
+        <a href="#enterprise" class="hover:text-mint-dim transition-colors">Enterprise</a>
+        <a href="#security" class="hover:text-mint-dim transition-colors">Security</a>
+        <a href="#coverage" class="hover:text-mint-dim transition-colors">Coverage</a>
+      </nav>
+
+      <div class="hidden md:flex items-center gap-3">
+        <a href="#top" class="px-4 py-2 text-sm font-medium text-secondary hover:text-primary transition-colors">Log In</a>
+        <a href="#open" class="px-5 py-2.5 text-sm font-semibold bg-mint-dim text-white rounded-xl hover:bg-mint-dark transition-all">Get Started</a>
+      </div>
+
+      <button class="md:hidden p-2 -mr-2 text-secondary hover:text-primary" @click="toggleMobile()" aria-label="Toggle menu">
+        <i data-lucide="menu" x-show="!mobileOpen" class="w-6 h-6"></i>
+        <i data-lucide="x" x-show="mobileOpen" class="w-6 h-6" x-cloak></i>
+      </button>
+    </div>
+
+    <div x-show="mobileOpen" x-cloak x-transition:enter="transition ease-out duration-200" x-transition:enter-start="opacity-0 -translate-y-2" x-transition:enter-end="opacity-100 translate-y-0" x-transition:leave="transition ease-in duration-150" x-transition:leave-start="opacity-100 translate-y-0" x-transition:leave-end="opacity-0 -translate-y-2" class="md:hidden bg-white border-t border-line">
+      <div class="px-4 py-4 flex flex-col gap-1">
+        <a href="#products" class="px-3 py-3 text-sm text-secondary hover:text-mint-dim hover:bg-ink rounded-md" @click="mobileOpen=false">Products</a>
+        <a href="#rates" class="px-3 py-3 text-sm text-secondary hover:text-mint-dim hover:bg-ink rounded-md" @click="mobileOpen=false">Exchange Rates</a>
+        <a href="#enterprise" class="px-3 py-3 text-sm text-secondary hover:text-mint-dim hover:bg-ink rounded-md" @click="mobileOpen=false">Enterprise</a>
+        <a href="#security" class="px-3 py-3 text-sm text-secondary hover:text-mint-dim hover:bg-ink rounded-md" @click="mobileOpen=false">Security</a>
+        <a href="#coverage" class="px-3 py-3 text-sm text-secondary hover:text-mint-dim hover:bg-ink rounded-md" @click="mobileOpen=false">Coverage</a>
+        <div class="flex gap-3 mt-3 pt-3 border-t border-line">
+          <a href="#top" class="flex-1 text-center px-4 py-2.5 text-sm font-medium border border-line rounded-xl text-primary bg-white">Log In</a>
+          <a href="#open" class="flex-1 text-center px-4 py-2.5 text-sm font-semibold bg-mint-dim text-white rounded-xl" @click="mobileOpen=false">Get Started</a>
+        </div>
+      </div>
+    </div>
+  </header>
+
+  <main id="top" class="pt-16">
+
+    <section class="relative overflow-hidden">
+      <div class="absolute inset-0 pointer-events-none" aria-hidden="true" style="background: radial-gradient(55% 45% at 85% 0%, rgba(16,185,129,0.08), transparent 70%);"></div>
+
+      <div class="relative px-4 sm:px-6 lg:px-16 xl:px-24 pt-16 pb-10 lg:pt-[3.8rem]">
+        <div class="grid lg:grid-cols-2 gap-12 lg:gap-16 items-start">
+          <div class="pt-2 reveal max-w-2xl">
+            <h1 class="mt-6 font-sans font-semibold text-4xl sm:text-5xl lg:text-6xl leading-[1.05] tracking-tight text-primary">
+              Test simulated cross-border money movement in our <span class="text-mint-dim">interactive sandbox.</span>
+            </h1>
+
+            <p class="mt-6 text-lg text-secondary leading-relaxed max-w-lg">
+              This prototype simulates institutional capital movement through 140+ conceptual corridors
+              with mid-market pricing, a flat 0.28% fee, and 24/7 settlement.
+            </p>
+
+            <div class="mt-8 flex flex-wrap gap-4">
+              <a href="#open" class="px-6 py-3.5 text-sm font-semibold bg-mint-dim text-white rounded-xl hover:bg-mint-dark transition-all">Get Started</a>
+              <a href="#rates" class="px-6 py-3.5 text-sm font-semibold bg-white border border-line text-primary rounded-xl hover:border-mint/60 transition-all inline-flex items-center gap-2">
+                View live rates
+                <i data-lucide="arrow-right" class="w-4 h-4"></i>
+              </a>
+            </div>
+
+            <dl class="mt-12 grid grid-cols-2 sm:grid-cols-4 gap-6 border-t border-line pt-8">
+              <div>
+                <dt class="font-sans text-xs text-secondary uppercase tracking-wider">Settled annually</dt>
+                <dd class="mt-1 font-sans text-2xl font-semibold text-primary">$4.2B</dd>
+              </div>
+              <div>
+                <dt class="font-sans text-xs text-secondary uppercase tracking-wider">Countries</dt>
+                <dd class="mt-1 font-sans text-2xl font-semibold text-primary">140+</dd>
+              </div>
+              <div>
+                <dt class="font-sans text-xs text-secondary uppercase tracking-wider">Flat fee</dt>
+                <dd class="mt-1 font-sans text-2xl font-semibold text-mint-dim">0.28%</dd>
+              </div>
+              <div>
+                <dt class="font-sans text-xs text-secondary uppercase tracking-wider">Uptime</dt>
+                <dd class="mt-1 font-sans text-2xl font-semibold text-primary">99.99%</dd>
+              </div>
+            </dl>
+          </div>
+
+          <div class="relative reveal lg:justify-self-end lg:w-full lg:max-w-[560px]" x-data="fxCalculator">
+            <div class="bg-white border border-line rounded-2xl overflow-hidden">
+              <div class="px-6 py-4 border-b border-line flex items-center justify-between">
+                <div class="flex items-center gap-2">
+                  <i data-lucide="calculator" class="w-4 h-4 text-mint-dim"></i>
+                  <span class="font-sans font-semibold text-sm">FX Calculator</span>
+                </div>
+              </div>
+
+              <div class="p-6 space-y-6">
+                <div>
+                  <label class="font-sans text-xs text-secondary uppercase tracking-widest">You send</label>
+                  <div class="mt-2 flex items-stretch bg-ink border border-line rounded-xl focus-within:border-mint/60 transition-all">
+                    <input type="number" min="0" x-model.number="amount" class="w-full flex-1 min-w-0 bg-transparent px-4 py-3 font-sans text-lg sm:text-xl font-semibold outline-none placeholder:text-secondary/70" placeholder="10,000" />
+                    <div class="relative border-l border-line bg-white rounded-r-xl shrink-0" @click.outside="sendOpen = false" @keydown.escape.window="sendOpen = false">
+                      <button type="button" @click="sendOpen = !sendOpen; $nextTick(() => window.refreshIcons())"
+                              :aria-expanded="sendOpen"
+                              class="h-full flex items-center gap-1.5 pl-3 pr-8 text-sm font-semibold text-primary hover:text-mint-dim transition-colors">
+                        <span x-text="sendCur"></span>
+                        <i data-lucide="chevron-down" class="w-4 h-4 text-secondary transition-transform duration-150" :class="sendOpen ? 'rotate-180' : ''"></i>
+                      </button>
+                      <div x-show="sendOpen" x-cloak x-transition.opacity.duration.120ms
+                           class="absolute right-0 top-full mt-1.5 w-28 bg-white border border-line rounded-xl shadow-card py-1.5 z-30 max-h-56 overflow-y-auto no-scrollbar">
+                        <template x-for="c in sendCurrencies" :key="c">
+                          <button type="button" @click="pickSend(c)"
+                                  class="w-full flex items-center justify-between gap-2 px-3 py-2 text-sm text-primary transition-colors"
+                                  :class="c === sendCur ? 'bg-mint-soft text-mint-dim font-semibold' : 'hover:bg-mint-soft hover:text-mint-dim'">
+                            <span x-text="c"></span>
+                            <i data-lucide="check" class="w-3.5 h-3.5 shrink-0" x-show="c === sendCur"></i>
+                          </button>
+                        </template>
+                      </div>
+                    </div>
+                  </div>
+                </div>
+
+                <div class="bg-ink border border-line rounded-xl px-4 py-3 space-y-2">
+                  <div class="flex justify-between items-baseline">
+                    <span class="border-l-2 border-mint/40 pl-3 font-sans text-xs text-secondary">Mid-market rate</span>
+                    <span class="font-mono text-xs text-primary" x-text="'1 ' + sendCur + ' = ' + fmtRate(rate) + ' ' + recvCur"></span>
+                  </div>
+                  <div class="flex justify-between items-baseline">
+                    <span class="border-l-2 border-mint/40 pl-3 font-sans text-xs text-secondary">Our fee (0.28%)</span>
+                    <span class="font-mono text-xs text-secondary" x-text="'− ' + fmt(fee, sendCur)"></span>
+                  </div>
+                  <div class="flex justify-between items-baseline">
+                    <span class="border-l-2 border-mint/40 pl-3 font-sans text-xs text-secondary">Guaranteed rate · 48h</span>
+                    <span class="font-mono text-xs text-mint-dim flex items-center gap-1">
+                      <i data-lucide="lock" class="w-3 h-3"></i>
+                      <span x-text="fmtRate(rate)"></span>
+                    </span>
+                  </div>
+                  <div class="flex justify-between items-baseline">
+                    <span class="border-l-2 border-mint/40 pl-3 font-sans text-xs text-secondary">Amount converted</span>
+                    <span class="font-mono text-xs text-primary" x-text="fmt(converted, sendCur)"></span>
+                  </div>
+                </div>
+
+                <div>
+                  <label class="font-sans text-xs text-secondary uppercase tracking-widest">Recipient gets</label>
+                  <div class="mt-2 flex items-stretch bg-ink border border-line rounded-xl focus-within:border-mint/60 transition-all">
+                    <div class="flex-1 min-w-0 truncate px-4 py-3 font-sans text-lg sm:text-xl font-semibold text-mint-dim" x-text="fmt(recipient, recvCur)"></div>
+                    <div class="relative border-l border-line bg-white rounded-r-xl shrink-0" @click.outside="recvOpen = false" @keydown.escape.window="recvOpen = false">
+                      <button type="button" @click="recvOpen = !recvOpen; $nextTick(() => window.refreshIcons())"
+                              :aria-expanded="recvOpen"
+                              class="h-full flex items-center gap-1.5 pl-3 pr-8 text-sm font-semibold text-primary hover:text-mint-dim transition-colors">
+                        <span x-text="recvCur"></span>
+                        <i data-lucide="chevron-down" class="w-4 h-4 text-secondary transition-transform duration-150" :class="recvOpen ? 'rotate-180' : ''"></i>
+                      </button>
+                      <div x-show="recvOpen" x-cloak x-transition.opacity.duration.120ms
+                           class="absolute right-0 top-full mt-1.5 w-28 bg-white border border-line rounded-xl shadow-card py-1.5 z-30 max-h-56 overflow-y-auto no-scrollbar">
+                        <template x-for="c in recvCurrencies" :key="c">
+                          <button type="button" @click="pickRecv(c)"
+                                  class="w-full flex items-center justify-between gap-2 px-3 py-2 text-sm text-primary transition-colors"
+                                  :class="c === recvCur ? 'bg-mint-soft text-mint-dim font-semibold' : 'hover:bg-mint-soft hover:text-mint-dim'">
+                            <span x-text="c"></span>
+                            <i data-lucide="check" class="w-3.5 h-3.5 shrink-0" x-show="c === recvCur"></i>
+                          </button>
+                        </template>
+                      </div>
+                    </div>
+                  </div>
+                </div>
+
+                <div class="flex items-start gap-3 bg-mint-soft border border-mint/25 rounded-xl px-4 py-3">
+                  <i data-lucide="trending-up" class="w-4 h-4 text-mint-dim mt-0.5 shrink-0"></i>
+                  <p class="text-xs text-secondary leading-relaxed">
+                    Save <span class="text-mint-dim font-semibold font-mono" x-text="fmt(swiftSavings, sendCur)"></span>
+                    compared to traditional SWIFT fees (~3.5% + $32).
+                  </p>
+                </div>
+
+                <button class="w-full px-6 py-3.5 text-sm font-semibold bg-mint-dim text-white rounded-xl hover:bg-mint-dark transition-all inline-flex items-center justify-center gap-2">
+                  Start demo transfer
+                  <i data-lucide="arrow-right" class="w-4 h-4"></i>
+                </button>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section class="bg-white border-y border-line overflow-hidden" aria-hidden="true">
+      <div class="ticker-track flex w-max items-center gap-10 py-3.5">
+        <div class="flex items-center gap-10">
+          <div class="flex items-center gap-2 font-mono text-xs"><span class="text-primary font-semibold">USD/EUR</span><span class="text-secondary">0.9214</span><span class="text-mint-dim">+0.12%</span></div>
+          <div class="flex items-center gap-2 font-mono text-xs"><span class="text-primary font-semibold">GBP/USD</span><span class="text-secondary">1.2684</span><span class="text-neg">−0.08%</span></div>
+          <div class="flex items-center gap-2 font-mono text-xs"><span class="text-primary font-semibold">USD/JPY</span><span class="text-secondary">149.62</span><span class="text-mint-dim">+0.31%</span></div>
+          <div class="flex items-center gap-2 font-mono text-xs"><span class="text-primary font-semibold">USD/AED</span><span class="text-secondary">3.6725</span><span class="text-secondary">+0.00%</span></div>
+          <div class="flex items-center gap-2 font-mono text-xs"><span class="text-primary font-semibold">EUR/GBP</span><span class="text-secondary">0.8556</span><span class="text-neg">−0.05%</span></div>
+          <div class="flex items-center gap-2 font-mono text-xs"><span class="text-primary font-semibold">USD/SGD</span><span class="text-secondary">1.3421</span><span class="text-mint-dim">+0.07%</span></div>
+          <div class="flex items-center gap-2 font-mono text-xs"><span class="text-primary font-semibold">USD/CHF</span><span class="text-secondary">0.8845</span><span class="text-neg">−0.11%</span></div>
+          <div class="flex items-center gap-2 font-mono text-xs"><span class="text-primary font-semibold">USD/CAD</span><span class="text-secondary">1.3598</span><span class="text-mint-dim">+0.04%</span></div>
+        </div>
+        <div class="flex items-center gap-10">
+          <div class="flex items-center gap-2 font-mono text-xs"><span class="text-primary font-semibold">USD/EUR</span><span class="text-secondary">0.9214</span><span class="text-mint-dim">+0.12%</span></div>
+          <div class="flex items-center gap-2 font-mono text-xs"><span class="text-primary font-semibold">GBP/USD</span><span class="text-secondary">1.2684</span><span class="text-neg">−0.08%</span></div>
+          <div class="flex items-center gap-2 font-mono text-xs"><span class="text-primary font-semibold">USD/JPY</span><span class="text-secondary">149.62</span><span class="text-mint-dim">+0.31%</span></div>
+          <div class="flex items-center gap-2 font-mono text-xs"><span class="text-primary font-semibold">USD/AED</span><span class="text-secondary">3.6725</span><span class="text-secondary">+0.00%</span></div>
+          <div class="flex items-center gap-2 font-mono text-xs"><span class="text-primary font-semibold">EUR/GBP</span><span class="text-secondary">0.8556</span><span class="text-neg">−0.05%</span></div>
+          <div class="flex items-center gap-2 font-mono text-xs"><span class="text-primary font-semibold">USD/SGD</span><span class="text-secondary">1.3421</span><span class="text-mint-dim">+0.07%</span></div>
+          <div class="flex items-center gap-2 font-mono text-xs"><span class="text-primary font-semibold">USD/CHF</span><span class="text-secondary">0.8845</span><span class="text-neg">−0.11%</span></div>
+          <div class="flex items-center gap-2 font-mono text-xs"><span class="text-primary font-semibold">USD/CAD</span><span class="text-secondary">1.3598</span><span class="text-mint-dim">+0.04%</span></div>
+        </div>
+      </div>
+    </section>
+
+    <section id="rates" class="py-20 lg:py-28">
+      <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+        <div class="flex flex-wrap items-end justify-between gap-6 reveal">
+          <div>
+            <h2 class="mt-3 font-sans font-semibold text-3xl sm:text-4xl tracking-tight text-primary">Enterprise-level liquidity,<br class="hidden sm:block" /> complete transparency.</h2>
+          </div>
+          <p class="text-secondary text-sm max-w-md">Direct ECN feed. Zero markups, zero hidden margins. The rate you see is exactly what you get.</p>
+        </div>
+
+        <div class="mt-12 bg-white border border-line rounded-2xl shadow-card overflow-hidden reveal" x-data="rateChart">
+          <div class="flex flex-wrap items-center justify-between gap-3 px-6 py-4 border-b border-line">
+            <div class="flex items-center gap-1 bg-gray-100 rounded-xl p-1">
+              <template x-for="p in Object.keys(pairs)" :key="p">
+                <button class="px-3.5 py-1.5 font-mono text-xs rounded-lg transition-all duration-150"
+                        :class="pair === p ? 'bg-emerald-600 text-white font-semibold shadow-sm' : 'text-gray-500 hover:text-gray-800'"
+                        @click="setPair(p)" x-text="p"></button>
+              </template>
+            </div>
+            <div class="flex items-center gap-1 bg-gray-100 rounded-xl p-1">
+              <template x-for="t in Object.keys(tfs)" :key="t">
+                <button class="px-3.5 py-1.5 font-mono text-xs rounded-lg transition-all duration-150"
+                        :class="tf === t ? 'bg-white text-gray-900 font-semibold border border-gray-200 shadow-sm' : 'text-gray-500 hover:text-gray-800'"
+                        @click="setTf(t)" x-text="t"></button>
+              </template>
+            </div>
+          </div>
+
+          <div class="grid grid-cols-2 sm:grid-cols-4 divide-x divide-y sm:divide-y-0 divide-line border-b border-line">
+            <div class="px-6 py-4">
+              <div class="font-mono text-[11px] text-gray-400 uppercase tracking-widest">Last</div>
+              <div class="mt-1 font-sans text-2xl font-bold text-gray-900 tabular-nums" x-text="stat.last"></div>
+            </div>
+            <div class="px-6 py-4">
+              <div class="font-mono text-[11px] text-gray-400 uppercase tracking-widest">24H High</div>
+              <div class="mt-1 font-sans text-2xl font-bold text-gray-900 tabular-nums" x-text="stat.high"></div>
+            </div>
+            <div class="px-6 py-4">
+              <div class="font-mono text-[11px] text-gray-400 uppercase tracking-widest">24H Low</div>
+              <div class="mt-1 font-sans text-2xl font-bold text-gray-900 tabular-nums" x-text="stat.low"></div>
+            </div>
+            <div class="px-6 py-4">
+              <div class="font-mono text-[11px] text-gray-400 uppercase tracking-widest">24H Change</div>
+              <div class="mt-1 font-sans text-2xl font-bold tabular-nums" :class="stat.changeDir" x-text="stat.change"></div>
+            </div>
+          </div>
+
+          <div x-show="locked" x-cloak x-transition.opacity.duration.300ms class="mx-6 mt-6 flex flex-wrap items-center justify-between gap-3 bg-emerald-600 rounded-xl px-4 py-3">
+            <div class="flex items-center gap-2.5">
+              <i data-lucide="lock" class="w-4 h-4 text-white shrink-0"></i>
+              <p class="text-sm text-white">
+                <span class="font-semibold" x-text="lockedPair"></span>
+                <span class="font-mono font-semibold text-emerald-100" x-text="' ' + fmtRateNum(lockedRate) + ' '"></span>
+                locked for
+                <span class="font-mono font-semibold text-white" x-text="countdown"></span>
+              </p>
+            </div>
+            <button @click="release()" class="text-xs font-semibold text-white hover:text-emerald-100 hover:underline">Release rate</button>
+          </div>
+
+          <div class="flex flex-wrap items-center justify-between gap-3 px-6 pt-6">
+            <div>
+              <h3 class="font-sans font-bold text-gray-900">Interactive rate chart</h3>
+              <p class="text-xs text-gray-400 mt-0.5">Showing mid-market rate over the selected window</p>
+            </div>
+            <div class="flex items-center gap-2 bg-emerald-50 border border-emerald-100 rounded-full px-3.5 py-1.5">
+              <span class="font-mono text-sm font-bold text-emerald-700 tabular-nums" x-text="midVal"></span>
+              <span class="font-mono text-[11px] font-semibold tabular-nums"
+                    :class="midChg >= 0 ? 'text-emerald-600' : 'text-red-600'"
+                    x-text="(midChg >= 0 ? '+' : '') + midChg.toFixed(2) + '%'"></span>
+            </div>
+          </div>
+
+          <div class="px-6 py-5">
+            <div class="relative">
+              <svg x-ref="chart" viewBox="0 0 600 300" preserveAspectRatio="none" class="chart-svg w-full h-80 md:h-96 select-none cursor-crosshair"
+                   @mousemove="onMove($event)" @mouseleave="onLeave()"
+                   @touchstart.passive="onTouchStart($event)" @touchmove.passive="onTouch($event)" @touchend="onTouchEnd()">
+                <defs>
+                  <linearGradient id="rateArea" x1="0" y1="0" x2="0" y2="1">
+                    <stop offset="0%" stop-color="#10B981" stop-opacity="0.15" />
+                    <stop offset="100%" stop-color="#10B981" stop-opacity="0" />
+                  </linearGradient>
+                </defs>
+                <g x-html="tickMarkup"></g>
+                <path :d="areaPath" fill="url(#rateArea)" />
+                <path :d="linePath" fill="none" stroke="#10B981" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" />
+              </svg>
+              <template x-for="t in yLabels" :key="t.label">
+                <div class="pointer-events-none absolute right-1 -translate-y-1/2 font-mono text-[10px] text-gray-400 tabular-nums tracking-normal"
+                     :style="{ top: t.top + '%' }" x-text="t.label"></div>
+              </template>
+              <template x-for="t in xLabels" :key="t.label">
+                <div class="pointer-events-none absolute bottom-[6%] -translate-x-1/2 font-mono text-[10px] text-gray-400 tabular-nums tracking-normal"
+                     :style="{ left: t.left + '%' }" x-text="t.label"></div>
+              </template>
+              <div x-show="hovered !== null" x-cloak x-transition.opacity.duration.150ms
+                   class="pointer-events-none absolute left-0 top-0 z-10">
+                <div :style="markerStyle"
+                     class="chart-hover absolute left-0 top-0 h-3.5 w-3.5 rounded-full border-2 border-emerald-600 bg-white"></div>
+              </div>
+              <div x-show="hovered !== null" x-cloak x-transition.opacity.duration.150ms
+                   class="pointer-events-none absolute left-0 top-0 z-10">
+                <div :style="tooltipStyle"
+                     class="chart-tooltip rounded-lg border border-gray-200 bg-white/95 px-3 py-2 shadow-soft backdrop-blur-sm">
+                  <div class="font-mono text-[10px] text-gray-400" x-text="hoverLabel"></div>
+                  <div class="mt-0.5 font-mono text-sm font-bold text-gray-900 tabular-nums" x-text="hoverVal"></div>
+                </div>
+              </div>
+            </div>
+          </div>
+
+          <div class="flex flex-wrap items-center justify-between gap-3 px-6 pb-6">
+            <p class="font-mono text-[11px] text-gray-400">LAST TICK 11:20:04 UTC · AGGREGATED ECN FEED</p>
+            <button @click="lockRate()"
+                    class="inline-flex items-center gap-2 px-5 py-2.5 text-sm font-semibold bg-emerald-600 text-white rounded-xl shadow-soft hover:bg-emerald-700 hover:shadow-lift transition-all">
+              <i data-lucide="lock" class="w-4 h-4" :class="locked ? 'fill-white' : ''"></i>
+              <span x-text="locked ? 'Rate Locked' : 'Lock This Rate'"></span>
+            </button>
+          </div>
+        </div>
+
+      </div>
+    </section>
+
+    <section id="products" class="py-20 lg:py-28 bg-ink border-t border-line">
+      <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8" x-data="sandbox">
+        <div class="flex flex-wrap items-end justify-between gap-6 reveal">
+          <div>
+            <h2 class="mt-3 font-sans font-semibold text-3xl sm:text-4xl tracking-tight text-primary">One account for all major global currencies.</h2>
+          </div>
+          <p class="text-secondary text-sm max-w-md">Get paid like a local in 38 currencies using local account details, or fund with a virtual corporate card. Interactive demo — data is illustrative.</p>
+        </div>
+
+        <div class="mt-10 flex items-center gap-2 overflow-x-auto no-scrollbar border-b border-line">
+          <template x-for="(acc, key) in accounts" :key="key">
+            <button class="px-5 py-3 font-sans text-sm font-semibold border-b-2 -mb-px transition-colors"
+                    :class="tab === key ? 'border-mint-dim text-primary' : 'border-transparent text-secondary hover:text-primary'"
+                    @click="setTab(key)">
+              <span x-text="acc.label"></span>
+            </button>
+          </template>
+        </div>
+
+        <div class="mt-8 grid lg:grid-cols-5 gap-6">
+          <div class="lg:col-span-2 bg-white border border-line rounded-2xl p-6 flex flex-col justify-between">
+            <div>
+              <p class="font-sans text-xs text-secondary uppercase tracking-widest" x-text="'Available · ' + current.currency"></p>
+              <p class="mt-2 font-sans text-4xl font-semibold tabular-nums text-primary" x-text="current.symbol + current.balance.toLocaleString('en-US', {minimumFractionDigits: 2, maximumFractionDigits: 2})"></p>
+              <p class="mt-1 font-sans text-xs text-secondary" x-text="'Settled today · ' + current.symbol + current.settledToday.toLocaleString('en-US')"></p>
+            </div>
+
+            <div class="mt-8">
+              <div class="bg-obsidian border border-obsidian rounded-2xl p-5 relative overflow-hidden">
+                <div class="absolute -top-10 -right-10 w-40 h-40 rounded-full border border-mint/20" aria-hidden="true"></div>
+                <div class="absolute -top-4 -right-4 w-28 h-28 rounded-full border border-mint/10" aria-hidden="true"></div>
+                <div class="relative">
+                  <div class="flex items-center justify-between">
+                    <div class="flex items-center gap-2">
+                      <span class="font-sans text-sm font-semibold text-gray-300">Virtual · <span x-text="current.currency"></span></span>
+                    </div>
+                    <i data-lucide="wifi" class="w-4 h-4 text-gray-300 rotate-90"></i>
+                  </div>
+                  <div class="mt-6 flex items-center gap-3">
+                    <span class="h-7 w-10 rounded-sm bg-mint flex items-center justify-center font-mono text-xs font-bold text-obsidian">AEQ</span>
+                    <span class="font-mono text-lg tracking-[0.18em] text-white">5312 94•• •••• 4471</span>
+                  </div>
+                  <div class="mt-5 flex items-center justify-between font-mono text-xs text-gray-300">
+                    <span>HOLDER · AEQIS CLIENT</span>
+                    <span x-text="'EXP ' + current.cardExpiry"></span>
+                    <span class="text-mint font-semibold tracking-widest">DEBIT</span>
+                  </div>
+                </div>
+              </div>
+            </div>
+          </div>
+
+          <div class="lg:col-span-3 bg-white border border-line rounded-2xl p-6">
+            <div class="flex items-center justify-between">
+              <h3 class="font-sans font-semibold text-sm text-primary">Account details</h3>
+              <span class="font-sans text-xs text-secondary flex items-center gap-1.5">
+                <i data-lucide="key-round" class="w-3 h-3"></i>
+                READ-ONLY · DISPLAY
+              </span>
+            </div>
+
+            <div class="mt-5 space-y-3">
+              <template x-for="d in current.details" :key="d.label">
+                <div class="flex items-center justify-between gap-4 bg-ink border border-line rounded-xl px-4 py-3">
+                  <div>
+                    <p class="font-sans text-xs text-secondary uppercase tracking-widest" x-text="d.label"></p>
+                    <p class="mt-0.5 font-mono text-sm text-primary select-all" x-text="d.value"></p>
+                  </div>
+                  <button @click="copy(d.value, d.label)" class="p-2 rounded-lg bg-white border border-line text-secondary hover:text-mint-dim hover:border-mint/50 transition-colors shrink-0" :aria-label="'Copy ' + d.label">
+                    <i data-lucide="copy" class="w-4 h-4" x-show="copied !== d.label"></i>
+                    <i data-lucide="check" class="w-4 h-4 text-mint-dim" x-show="copied === d.label" x-cloak></i>
+                  </button>
+                </div>
+              </template>
+            </div>
+
+            <div class="mt-4 bg-ink border border-line rounded-xl px-4 py-3 flex items-center justify-between">
+              <p class="font-sans text-xs text-secondary">Data valid for settlement in all corridors</p>
+            </div>
+          </div>
+        </div>
+
+        <div class="mt-6 bg-white border border-line rounded-2xl overflow-hidden">
+          <div class="px-6 py-4 border-b border-line flex items-center justify-between">
+            <h3 class="font-sans font-semibold text-sm text-primary">Recent activity</h3>
+            <span class="font-sans text-xs text-secondary" x-text="current.transactions.length + ' entries · ' + current.currency"></span>
+          </div>
+          <div class="hidden sm:block overflow-x-auto">
+            <table class="w-full text-sm">
+              <thead>
+                <tr class="text-left font-sans text-xs text-secondary uppercase tracking-widest border-b border-line">
+                  <th class="px-6 py-3 font-medium">Description</th>
+                  <th class="px-6 py-3 font-medium hidden sm:table-cell">Method</th>
+                  <th class="px-6 py-3 font-medium hidden md:table-cell">Date</th>
+                  <th class="px-6 py-3 font-medium text-right">Amount</th>
+                  <th class="px-6 py-3 font-medium text-right hidden sm:table-cell">Status</th>
+                </tr>
+              </thead>
+              <tbody>
+                <template x-for="t in current.transactions" :key="t.id">
+                  <tr class="border-b border-line/60 last:border-0 hover:bg-ink/60 transition-colors">
+                    <td class="px-6 py-3.5">
+                      <div class="flex items-center gap-3">
+                        <svg class="w-4 h-4 shrink-0" :class="t.dir === 'in' ? 'text-mint-dim' : 'text-neg'" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.5">
+                          <path x-show="t.dir === 'in'" d="M3 11L13 5M13 5H7M13 5V11" stroke-linecap="square" />
+                          <path x-show="t.dir === 'out'" d="M13 5L3 11M3 11H9M3 11V5" stroke-linecap="square" />
+                        </svg>
+                        <div>
+                          <p class="font-medium text-primary" x-text="t.name"></p>
+                          <p class="font-mono text-xs text-secondary" x-text="t.id"></p>
+                        </div>
+                      </div>
+                    </td>
+                    <td class="px-6 py-3.5 hidden sm:table-cell font-sans text-xs text-secondary" x-text="t.method"></td>
+                    <td class="px-6 py-3.5 hidden md:table-cell font-mono text-xs text-secondary" x-text="t.date"></td>
+                    <td class="px-6 py-3.5 text-right font-mono tabular-nums" :class="t.dir === 'in' ? 'text-mint-dim' : 'text-primary'" x-text="(t.dir === 'in' ? '+' : '−') + current.symbol + t.amount.toLocaleString('en-US', {minimumFractionDigits: 2})"></td>
+                    <td class="px-6 py-3.5 text-right hidden sm:table-cell">
+                      <span class="font-sans text-xs text-white bg-mint rounded-full px-2.5 py-1" x-text="t.status"></span>
+                    </td>
+                  </tr>
+                </template>
+              </tbody>
+            </table>
+          </div>
+
+          <div class="sm:hidden divide-y divide-line/60 border-t border-line/60">
+            <template x-for="t in current.transactions" :key="'m' + t.id">
+              <div class="px-4 py-4 flex items-start justify-between gap-3">
+                <div class="min-w-0">
+                  <div class="flex items-center gap-2">
+                    <svg class="w-4 h-4 shrink-0" :class="t.dir === 'in' ? 'text-mint-dim' : 'text-neg'" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.5">
+                      <path x-show="t.dir === 'in'" d="M3 11L13 5M13 5H7M13 5V11" stroke-linecap="square" />
+                      <path x-show="t.dir === 'out'" d="M13 5L3 11M3 11H9M3 11V5" stroke-linecap="square" />
+                    </svg>
+                    <p class="font-medium text-primary truncate" x-text="t.name"></p>
+                  </div>
+                  <p class="mt-1 font-mono text-xs text-secondary" x-text="t.id"></p>
+                  <div class="mt-1.5 flex flex-wrap items-center gap-x-3 gap-y-1 text-xs text-secondary">
+                    <span x-text="t.method"></span>
+                    <span class="font-mono tabular-nums" x-text="t.date"></span>
+                  </div>
+                </div>
+                <div class="text-right shrink-0">
+                  <p class="font-mono text-sm tabular-nums" :class="t.dir === 'in' ? 'text-mint-dim' : 'text-primary'" x-text="(t.dir === 'in' ? '+' : '−') + current.symbol + t.amount.toLocaleString('en-US', {minimumFractionDigits: 2})"></p>
+                  <span class="mt-1 inline-block font-mono text-xs text-white bg-mint rounded-full px-2 py-0.5" x-text="t.status"></span>
+                </div>
+              </div>
+            </template>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section id="enterprise" class="py-20 lg:py-28 bg-white border-t border-line">
+      <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8" x-data="savings">
+        <div class="grid lg:grid-cols-2 gap-12 items-center">
+          <div class="reveal">
+            <h2 class="mt-3 font-sans font-semibold text-3xl sm:text-4xl tracking-tight text-primary">One transparent fee.<br />Zero hidden margins.</h2>
+            <p class="mt-5 text-secondary leading-relaxed max-w-lg">
+              Traditional banks hide fees in exchange rate markups — often 3.5% above mid-market on a USD→GBP corridor.
+              This prototype prices at mid-market and charges one flat fee. Move your modeled monthly volume
+              through the same rails and the savings compound fast.
+            </p>
+
+            <div class="mt-8 bg-white border border-line rounded-2xl p-6">
+              <div class="flex items-center justify-between">
+                <label for="volume" class="font-sans text-xs text-secondary uppercase tracking-widest">Monthly volume</label>
+                <span class="font-sans text-lg font-semibold text-mint-dim" x-text="fmt(volume)"></span>
+              </div>
+              <input id="volume" type="range" min="5000" max="500000" step="5000" x-model.number="volume" class="mt-4 w-full" />
+              <div class="mt-2 flex justify-between font-mono text-xs text-secondary">
+                <span>$5K</span><span>$250K</span><span>$500K</span>
+              </div>
+            </div>
+          </div>
+
+          <div class="bg-ink border border-line rounded-2xl p-6 sm:p-8 reveal">
+            <div class="grid grid-cols-2 gap-4">
+              <div class="bg-white border border-mint/40 rounded-2xl p-5">
+                <div class="flex items-center gap-2">
+                  <p class="font-sans text-xs text-secondary uppercase tracking-widest">Aequis</p>
+                </div>
+                <p class="mt-3 font-sans text-3xl font-semibold text-mint-dim" x-text="fmt(aequisFee)"></p>
+                <p class="mt-1 font-sans text-xs text-secondary" x-text="'per month · ' + fmtRate(feePct) + ' fee'"></p>
+                <div class="mt-4 h-2 bg-ink rounded-full overflow-hidden">
+                  <div class="h-full bg-mint rounded-full transition-all duration-500" :style="'width:' + aequisPct + '%'"></div>
+                </div>
+                <p class="mt-2 font-sans text-xs text-secondary" x-text="aequisPct + '% of bank cost'"></p>
+              </div>
+              <div class="bg-white border border-line rounded-2xl p-5">
+                <div class="flex items-center gap-2">
+                  <p class="font-sans text-xs text-secondary uppercase tracking-widest">Traditional bank</p>
+                </div>
+                <p class="mt-3 font-sans text-3xl font-semibold text-neg" x-text="fmt(bankFee)"></p>
+                <p class="mt-1 font-sans text-xs text-secondary" x-text="'per month · ' + fmtRate(bankFeePct) + ' + $35 fixed'"></p>
+                <div class="mt-4 h-2 bg-ink rounded-full overflow-hidden">
+                  <div class="h-full bg-neg/70 rounded-full transition-all duration-500" style="width:100%"></div>
+                </div>
+                <p class="mt-2 font-sans text-xs text-secondary">100% baseline cost</p>
+              </div>
+            </div>
+
+            <div class="mt-6 bg-white border border-line rounded-2xl p-5">
+              <div class="flex items-center justify-between flex-wrap gap-2">
+                <div>
+                  <p class="font-sans text-xs text-secondary uppercase tracking-widest">Projected annual savings</p>
+                  <p class="mt-1 font-sans text-4xl font-semibold text-mint-dim" x-text="fmt(annualSave)"></p>
+                </div>
+                <span class="font-sans text-xs text-secondary bg-ink border border-line rounded-full px-3 py-1.5" x-text="'12 × monthly'"></span>
+              </div>
+              <p class="mt-3 text-xs text-secondary leading-relaxed">
+                On <span class="text-primary font-mono" x-text="fmt(volume)"></span>/month transferred via SWIFT corridors,
+                moving to Aequis FX frees approximately <span class="text-primary font-mono" x-text="fmt(monthlySave)"></span> every month.
+              </p>
+            </div>
+
+            <a href="#open" class="mt-6 inline-flex w-full items-center justify-center gap-2 px-6 py-3.5 text-sm font-semibold bg-mint-dim text-white rounded-xl hover:bg-mint-dark transition-all">
+              Migrate your treasury
+              <i data-lucide="arrow-right" class="w-4 h-4"></i>
+            </a>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section id="security" class="py-20 lg:py-28">
+      <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+        <div class="flex flex-wrap items-end justify-between gap-6 reveal">
+          <div>
+            <h2 class="mt-3 font-sans font-semibold text-3xl sm:text-4xl tracking-tight text-primary">Built-in security and<br />complete regulatory compliance.</h2>
+          </div>
+          <p class="text-secondary text-sm max-w-md">Four independent controls sit between your capital and risk. Select a control to review the full evidence package.</p>
+        </div>
+
+        <div class="mt-12 grid sm:grid-cols-2 lg:grid-cols-4 gap-5">
+          <button class="premium-card text-left p-6" @click="openDrawer('fca')">
+            <div class="w-10 h-10 rounded-xl bg-mint flex items-center justify-center">
+              <i data-lucide="landmark" class="w-5 h-5 text-white"></i>
+            </div>
+            <h3 class="mt-5 font-sans font-semibold text-primary">FCA Tier-1 Regulation</h3>
+            <p class="mt-2 text-sm text-secondary leading-relaxed">Authorised EMI under the Electronic Money Regulations 2011. Client funds safeguarded at qualifying banks.</p>
+            <div class="mt-5 flex items-center justify-between">
+              <span class="font-mono text-xs text-secondary">FRN 900842</span>
+              <i data-lucide="arrow-up-right" class="w-4 h-4 text-secondary"></i>
+            </div>
+          </button>
+
+          <button class="premium-card text-left p-6" @click="openDrawer('encryption')">
+            <div class="w-10 h-10 rounded-xl bg-mint flex items-center justify-center">
+              <i data-lucide="shield-check" class="w-5 h-5 text-white"></i>
+            </div>
+            <h3 class="mt-5 font-sans font-semibold text-primary">256-Bit Encryption</h3>
+            <p class="mt-2 text-sm text-secondary leading-relaxed">TLS 1.3 in transit, AES-256-GCM at rest, backed by FIPS 140-2 Level 3 HSM key custody.</p>
+            <div class="mt-5 flex items-center justify-between">
+              <span class="font-mono text-xs text-secondary">AES-256 · TLS 1.3</span>
+              <i data-lucide="arrow-up-right" class="w-4 h-4 text-secondary"></i>
+            </div>
+          </button>
+
+          <button class="premium-card text-left p-6" @click="openDrawer('soc2')">
+            <div class="w-10 h-10 rounded-xl bg-mint flex items-center justify-center">
+              <i data-lucide="file-check" class="w-5 h-5 text-white"></i>
+            </div>
+            <h3 class="mt-5 font-sans font-semibold text-primary">SOC2 Type II</h3>
+            <p class="mt-2 text-sm text-secondary leading-relaxed">Independently audited against AICPA Trust Services Criteria for security, availability and confidentiality.</p>
+            <div class="mt-5 flex items-center justify-between">
+              <span class="font-sans text-xs text-secondary">AUDIT · ANNUAL</span>
+              <i data-lucide="arrow-up-right" class="w-4 h-4 text-secondary"></i>
+            </div>
+          </button>
+
+          <button class="premium-card text-left p-6" @click="openDrawer('segregated')">
+            <div class="w-10 h-10 rounded-xl bg-mint flex items-center justify-center">
+              <i data-lucide="building-2" class="w-5 h-5 text-white"></i>
+            </div>
+            <h3 class="mt-5 font-sans font-semibold text-primary">Segregated Client Accounts</h3>
+            <p class="mt-2 text-sm text-secondary leading-relaxed">Client balances held in insolvency-remote safeguarding accounts, reconciled daily and never pooled with operating capital.</p>
+            <div class="mt-5 flex items-center justify-between">
+              <span class="font-sans text-xs text-secondary">3 CUSTODIANS</span>
+              <i data-lucide="arrow-up-right" class="w-4 h-4 text-secondary"></i>
+            </div>
+          </button>
+        </div>
+      </div>
+    </section>
+
+    <section id="coverage" class="py-20 lg:py-28 bg-ink border-t border-line">
+      <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+        <div class="flex flex-wrap items-end justify-between gap-6 reveal">
+          <div>
+            <h2 class="mt-3 font-sans font-semibold text-3xl sm:text-4xl tracking-tight text-primary">Global settlements in<br />minutes, not days.</h2>
+          </div>
+          <p class="text-secondary text-sm max-w-md">Dedicated local rails, correspondent liquidity and instant settlement corridors across 140+ countries and 38 currencies.</p>
+        </div>
+
+        <div class="mt-12 grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-5">
+          <div class="premium-card p-6">
+            <div class="flex items-center justify-between">
+              <span class="font-mono text-xs tracking-widest text-secondary">COR-001</span>
+            </div>
+            <p class="mt-4 font-sans text-xl font-semibold text-primary">US <i data-lucide="arrow-right" class="w-4 h-4 text-secondary inline"></i> UK</p>
+            <p class="font-mono text-xs text-secondary">USD → GBP · Fedwire → FPS</p>
+            <p class="mt-4 font-mono text-sm text-mint-dim">≈ 2 min</p>
+            <p class="mt-1 font-sans text-xs text-secondary">Avg. settlement · last 30 days</p>
+          </div>
+          <div class="premium-card p-6">
+            <div class="flex items-center justify-between">
+              <span class="font-mono text-xs tracking-widest text-secondary">COR-002</span>
+            </div>
+            <p class="mt-4 font-sans text-xl font-semibold text-primary">US <i data-lucide="arrow-right" class="w-4 h-4 text-secondary inline"></i> EU</p>
+            <p class="font-mono text-xs text-secondary">USD → EUR · Fedwire → SEPA-INST</p>
+            <p class="mt-4 font-mono text-sm text-mint-dim">Instant</p>
+            <p class="mt-1 font-sans text-xs text-secondary">Avg. settlement · last 30 days</p>
+          </div>
+          <div class="premium-card p-6">
+            <div class="flex items-center justify-between">
+              <span class="font-mono text-xs tracking-widest text-secondary">COR-003</span>
+            </div>
+            <p class="mt-4 font-sans text-xl font-semibold text-primary">US <i data-lucide="arrow-right" class="w-4 h-4 text-secondary inline"></i> JP</p>
+            <p class="font-mono text-xs text-secondary">USD → JPY · SWIFT → ZENGIN</p>
+            <p class="mt-4 font-mono text-sm text-mint-dim">≈ 15 min</p>
+            <p class="mt-1 font-sans text-xs text-secondary">Avg. settlement · last 30 days</p>
+          </div>
+          <div class="premium-card p-6">
+            <div class="flex items-center justify-between">
+              <span class="font-mono text-xs tracking-widest text-secondary">COR-004</span>
+            </div>
+            <p class="mt-4 font-sans text-xl font-semibold text-primary">US <i data-lucide="arrow-right" class="w-4 h-4 text-secondary inline"></i> AE</p>
+            <p class="font-mono text-xs text-secondary">USD → AED · Fedwire → UAEFTS</p>
+            <p class="mt-4 font-mono text-sm text-mint-dim">Instant</p>
+            <p class="mt-1 font-sans text-xs text-secondary">Avg. settlement · last 30 days</p>
+          </div>
+          <div class="premium-card p-6">
+            <div class="flex items-center justify-between">
+              <span class="font-mono text-xs tracking-widest text-secondary">COR-005</span>
+            </div>
+            <p class="mt-4 font-sans text-xl font-semibold text-primary">US <i data-lucide="arrow-right" class="w-4 h-4 text-secondary inline"></i> SG</p>
+            <p class="font-mono text-xs text-secondary">USD → SGD · Fedwire → FAST</p>
+            <p class="mt-4 font-mono text-sm text-mint-dim">≈ 4 min</p>
+            <p class="mt-1 font-sans text-xs text-secondary">Avg. settlement · last 30 days</p>
+          </div>
+          <div class="premium-card p-6">
+            <div class="flex items-center justify-between">
+              <span class="font-mono text-xs tracking-widest text-secondary">COR-006</span>
+            </div>
+            <p class="mt-4 font-sans text-xl font-semibold text-primary">GB <i data-lucide="arrow-right" class="w-4 h-4 text-secondary inline"></i> EU</p>
+            <p class="font-mono text-xs text-secondary">GBP → EUR · FPS → SEPA-INST</p>
+            <p class="mt-4 font-mono text-sm text-mint-dim">Instant</p>
+            <p class="mt-1 font-sans text-xs text-secondary">Avg. settlement · last 30 days</p>
+          </div>
+          <div class="premium-card p-6">
+            <div class="flex items-center justify-between">
+              <span class="font-mono text-xs tracking-widest text-secondary">COR-007</span>
+            </div>
+            <p class="mt-4 font-sans text-xl font-semibold text-primary">EU <i data-lucide="arrow-right" class="w-4 h-4 text-secondary inline"></i> AU</p>
+            <p class="font-mono text-xs text-secondary">EUR → AUD · SEPA → NPP</p>
+            <p class="mt-4 font-mono text-sm text-mint-dim">≈ 12 min</p>
+            <p class="mt-1 font-sans text-xs text-secondary">Avg. settlement · last 30 days</p>
+          </div>
+          <div class="premium-card p-6">
+            <div class="flex items-center justify-between">
+              <span class="font-mono text-xs tracking-widest text-secondary">COR-008</span>
+            </div>
+            <p class="mt-4 font-sans text-xl font-semibold text-primary">US <i data-lucide="arrow-right" class="w-4 h-4 text-secondary inline"></i> CA</p>
+            <p class="font-mono text-xs text-secondary">USD → CAD · Fedwire → LYNX</p>
+            <p class="mt-4 font-mono text-sm text-mint-dim">Instant</p>
+            <p class="mt-1 font-sans text-xs text-secondary">Avg. settlement · last 30 days</p>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section id="open" class="bg-white border-t border-line">
+      <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-20 lg:py-24">
+        <div class="relative overflow-hidden bg-white border border-line rounded-3xl p-8 sm:p-14 reveal">
+          <div class="absolute inset-0 pointer-events-none" aria-hidden="true" style="background: radial-gradient(50% 60% at 90% 10%, rgba(16,185,129,0.10), transparent 70%);"></div>
+          <div class="relative max-w-2xl">
+            <h2 class="mt-3 font-sans font-semibold text-3xl sm:text-5xl tracking-tight leading-tight text-primary">
+              100% transparent pricing on <span class="text-mint-dim">every corridor.</span>
+            </h2>
+            <p class="mt-5 text-secondary leading-relaxed">
+              Set up a demo account in minutes with simulated KYC. Fully funded test accounts in under 24 hours.
+              No monthly minimums. No setup fees.
+            </p>
+            <div class="mt-8 flex flex-wrap gap-4">
+              <a href="#top" class="px-7 py-3.5 text-sm font-semibold bg-mint-dim text-white rounded-xl hover:bg-mint-dark transition-all">Get Started</a>
+              <a href="#rates" class="px-7 py-3.5 text-sm font-semibold bg-white border border-line text-primary rounded-xl hover:border-mint/60 transition-all">Talk to the treasury desk</a>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer class="bg-white border-t border-line">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-14">
+      <div class="grid lg:grid-cols-6 gap-10">
+        <div class="lg:col-span-2">
+          <div class="flex items-center gap-3">
+            <span class="font-sans font-semibold text-lg tracking-tight text-primary">Aequis<span class="text-mint-dim">FX</span></span>
+          </div>
+          <p class="mt-4 text-sm text-secondary leading-relaxed max-w-xs">
+            Concept sandbox for cross-border money movement. Mid-market pricing,
+            flat 0.28% fee, and settlement rails engineered for speed.
+          </p>
+        </div>
+
+        <div>
+          <h4 class="font-sans text-xs text-secondary uppercase tracking-widest">Product</h4>
+          <ul class="mt-4 space-y-2.5 text-sm">
+            <li><a href="#products" class="text-secondary hover:text-mint-dim transition-colors">Multi-Currency Accounts</a></li>
+            <li><a href="#rates" class="text-secondary hover:text-mint-dim transition-colors">FX Transfers</a></li>
+            <li><a href="#products" class="text-secondary hover:text-mint-dim transition-colors">Virtual Cards</a></li>
+            <li><a href="#rates" class="text-secondary hover:text-mint-dim transition-colors">Rate Locking</a></li>
+          </ul>
+        </div>
+        <div>
+          <h4 class="font-sans text-xs text-secondary uppercase tracking-widest">Company</h4>
+          <ul class="mt-4 space-y-2.5 text-sm">
+            <li><a href="#security" class="text-secondary hover:text-mint-dim transition-colors">Security</a></li>
+            <li><a href="#coverage" class="text-secondary hover:text-mint-dim transition-colors">Coverage</a></li>
+            <li><a href="#enterprise" class="text-secondary hover:text-mint-dim transition-colors">Enterprise</a></li>
+            <li><a href="#open" class="text-secondary hover:text-mint-dim transition-colors">Open Account</a></li>
+          </ul>
+        </div>
+        <div>
+          <h4 class="font-sans text-xs text-secondary uppercase tracking-widest">Resources</h4>
+          <ul class="mt-4 space-y-2.5 text-sm">
+            <li><a href="#" class="text-secondary hover:text-mint-dim transition-colors">API Documentation</a></li>
+            <li><a href="#" class="text-secondary hover:text-mint-dim transition-colors">System Status</a></li>
+            <li><a href="#" class="text-secondary hover:text-mint-dim transition-colors">Help Centre</a></li>
+            <li><a href="#" class="text-secondary hover:text-mint-dim transition-colors">Compliance Centre</a></li>
+          </ul>
+        </div>
+        <div>
+          <h4 class="font-sans text-xs text-secondary uppercase tracking-widest">Legal</h4>
+          <ul class="mt-4 space-y-2.5 text-sm">
+            <li><a href="#" class="text-secondary hover:text-mint-dim transition-colors">Terms of Service</a></li>
+            <li><a href="#" class="text-secondary hover:text-mint-dim transition-colors">Privacy Policy</a></li>
+            <li><a href="#" class="text-secondary hover:text-mint-dim transition-colors">Fee Schedule</a></li>
+            <li><a href="#" class="text-secondary hover:text-mint-dim transition-colors">Licences</a></li>
+          </ul>
+        </div>
+      </div>
+
+      <div class="mt-12 border-t border-line pt-8">
+        <p class="text-xs text-secondary leading-relaxed max-w-4xl">
+          Aequis FX is a trading name of Aequis Financial Ltd, a private limited company incorporated in England and Wales
+          (Company No. 12942201) and authorised by the Financial Conduct Authority under the Electronic Money Regulations
+          2011 (FRN 900842) for the issuing of electronic money and payment services. Client funds are safeguarded in
+          segregated accounts at Barclays Bank PLC, JPMorgan Chase Bank N.A. and Deutsche Bank AG in accordance with the
+          EMR 2011. Aequis is not a bank. Fiat balances are not protected by the Financial Services Compensation Scheme
+          (FSCS). Exchange rates fluctuate; rates quoted on this page are indicative and guaranteed only upon explicit
+          confirmation during a transfer. This website is a concept demonstration and does not constitute an offer of
+          financial services.
+        </p>
+        <div class="mt-6 flex flex-wrap items-center justify-between gap-3">
+          <p class="font-mono text-xs text-secondary">© 2026 AEQUIS FINANCIAL LTD · ALL RIGHTS RESERVED</p>
+        </div>
+      </div>
+    </div>
+  </footer>
+
+  <div x-show="drawerOpen" x-cloak class="fixed inset-0 z-50" @keydown.escape.window="closeDrawer()">
+    <div class="absolute inset-0 bg-gray-900/40 backdrop-blur-sm" @click="closeDrawer()"></div>
+
+    <aside class="absolute inset-y-0 right-0 w-full max-w-md bg-white border-l border-line flex flex-col"
+           x-transition:enter="transition ease-out duration-300" x-transition:enter-start="translate-x-full" x-transition:enter-end="translate-x-0"
+           x-transition:leave="transition ease-in duration-200" x-transition:leave-start="translate-x-0" x-transition:leave-end="translate-x-full">
+
+      <div class="px-6 py-5 border-b border-line flex items-center justify-between">
+        <div class="flex items-center gap-3">
+          <div class="w-9 h-9 rounded-xl bg-mint flex items-center justify-center">
+            <i :data-lucide="compliance[drawerKey].icon" class="w-4 h-4 text-white"></i>
+          </div>
+          <div>
+            <h3 class="font-sans font-semibold text-primary" x-text="compliance[drawerKey].title"></h3>
+            <p class="font-mono text-xs text-secondary" x-text="compliance[drawerKey].code"></p>
+          </div>
+        </div>
+        <button class="p-2 -mr-2 text-secondary hover:text-primary transition-colors" @click="closeDrawer()" aria-label="Close">
+          <i data-lucide="x" class="w-5 h-5"></i>
+        </button>
+      </div>
+
+      <div class="flex-1 overflow-y-auto px-6 py-6 space-y-6">
+        <template x-for="(panel, key) in compliance" :key="key">
+          <div x-show="drawerKey === key" x-cloak>
+            <p class="text-sm text-secondary leading-relaxed" x-text="panel.summary"></p>
+            <div class="mt-4 space-y-2">
+              <template x-for="para in panel.body">
+                <p class="text-sm text-secondary leading-relaxed" x-text="para"></p>
+              </template>
+            </div>
+
+            <div class="mt-6 border border-line rounded-xl overflow-hidden">
+              <template x-for="row in panel.meta">
+                <div class="flex items-center justify-between gap-4 px-4 py-3 border-b border-line last:border-0 bg-ink">
+                  <span class="font-sans text-xs text-secondary uppercase tracking-widest" x-text="row.label"></span>
+                  <span class="font-mono text-xs text-primary text-right" x-text="row.value"></span>
+                </div>
+              </template>
+            </div>
+
+          </div>
+        </template>
+      </div>
+
+      <div class="px-6 py-4 border-t border-line flex items-center justify-between">
+        <a href="#open" class="text-sm font-semibold text-mint-dim hover:text-mint-dark transition-colors" @click="closeDrawer()">Get started</a>
+      </div>
+    </aside>
+  </div>
+
+  <script>
+    (function () {
+      const els = document.querySelectorAll('.reveal');
+      if (!('IntersectionObserver' in window)) {
+        els.forEach(el => el.classList.add('in'));
+        return;
+      }
+      const io = new IntersectionObserver((entries) => {
+        entries.forEach(e => {
+          if (e.isIntersecting) {
+            e.target.classList.add('in');
+            io.unobserve(e.target);
+          }
+        });
+      }, { threshold: 0.12, rootMargin: '0px 0px -30px 0px' });
+      els.forEach(el => io.observe(el));
+    })();
+
+    window.refreshIcons = function () {
+      if (window.lucide && typeof window.lucide.createIcons === 'function') window.lucide.createIcons();
+    };
+
+    document.addEventListener('alpine:init', () => {
+
+      Alpine.data('page', () => ({
+        mobileOpen: false,
+        drawerOpen: false,
+        drawerKey: 'fca',
+        compliance: {
+          fca: {
+            title: 'FCA Tier-1 Regulation',
+            code: 'CTRL-01 · REGULATORY',
+            icon: 'landmark',
+            summary: 'Aequis Financial Ltd is authorised and regulated by the UK Financial Conduct Authority as an Electronic Money Institution.',
+            body: [
+              'We operate under the Electronic Money Regulations 2011 and the Payment Services Regulations 2017, which mandate 100% safeguarding of client funds.',
+              'Safeguarded balances are held in segregated accounts at qualifying banks and are reconciled on a daily basis. In the event of insolvency, client funds rank ahead of all other creditors and are returned in full.',
+            ],
+            meta: [
+              { label: 'Regulator', value: 'Financial Conduct Authority' },
+              { label: 'Reference', value: 'FRN 900842' },
+              { label: 'Licence', value: 'Electronic Money Institution' },
+              { label: 'Jurisdiction', value: 'United Kingdom' },
+              { label: 'Safeguarding', value: '100% of client funds' },
+            ],
+          },
+          encryption: {
+            title: '256-Bit Encryption',
+            code: 'CTRL-02 · CRYPTOGRAPHY',
+            icon: 'shield-check',
+            summary: 'Every byte in transit and at rest is protected with industry-leading cryptographic controls.',
+            body: [
+              'All API and web traffic is encrypted in transit with TLS 1.3 and forward-secret cipher suites. Certificates are rotated automatically and pinned by our clients.',
+              'Data at rest is encrypted with AES-256-GCM. Keys are generated and stored inside FIPS 140-2 Level 3 hardware security modules, with access gated by hardware-backed MFA and least-privilege policy.',
+            ],
+            meta: [
+              { label: 'In transit', value: 'TLS 1.3 · FS ciphers' },
+              { label: 'At rest', value: 'AES-256-GCM' },
+              { label: 'Key custody', value: 'FIPS 140-2 L3 HSM' },
+              { label: 'Access control', value: 'Hardware MFA · least privilege' },
+              { label: 'Audit trail', value: 'Immutable · 7-year retention' },
+            ],
+          },
+          soc2: {
+            title: 'SOC2 Type II',
+            code: 'CTRL-03 · AUDIT',
+            icon: 'file-check',
+            summary: 'Independently audited against the AICPA Trust Services Criteria for a 12-month observation period.',
+            body: [
+              'Our SOC 2 Type II report covers the security, availability and confidentiality principles, with continuous monitoring between audits.',
+              'Control activities are automated where possible, including change management, access review, incident response and vendor due diligence. Findings are remediated within defined SLAs.',
+            ],
+            meta: [
+              { label: 'Report', value: 'SOC2 Type II' },
+              { label: 'Criteria', value: 'Security · Availability · Confidentiality' },
+              { label: 'Cadence', value: 'Annual audit · continuous monitoring' },
+              { label: 'Cloud', value: 'Isolated multi-AZ region' },
+              { label: 'Backups', value: 'Encrypted · 30-day retention' },
+            ],
+          },
+          segregated: {
+            title: 'Segregated Client Accounts',
+            code: 'CTRL-04 · CUSTODY',
+            icon: 'building-2',
+            summary: 'Client balances never touch operating capital. They live in insolvency-remote safeguarding accounts at global custodian banks.',
+            body: [
+              'Each currency is held in a dedicated safeguarding account, entirely separate from Aequis corporate accounts. In the event of Aequis insolvency, funds are returned to clients in full.',
+              'Balances are reconciled automatically against our ledger every night. Any discrepancy triggers an immediate investigation and is resolved before settlement opens the next day.',
+            ],
+            meta: [
+              { label: 'Custodians', value: 'Barclays · JPMorgan · Deutsche Bank' },
+              { label: 'Structure', value: 'Insolvency-remote safeguarding' },
+              { label: 'Reconciliation', value: 'Daily · automated' },
+              { label: 'Coverage', value: '100% of client funds' },
+              { label: 'Pooling', value: 'Never with operating capital' },
+            ],
+          },
+        },
+        toggleMobile() {
+          this.mobileOpen = !this.mobileOpen;
+          this.$nextTick(window.refreshIcons);
+        },
+        openDrawer(key) {
+          this.drawerKey = key;
+          this.drawerOpen = true;
+          document.body.style.overflow = 'hidden';
+          this.$nextTick(window.refreshIcons);
+        },
+        closeDrawer() {
+          this.drawerOpen = false;
+          document.body.style.overflow = '';
+          this.$nextTick(window.refreshIcons);
+        },
+      }));
+
+      Alpine.data('fxCalculator', () => ({
+        amount: 10000,
+        sendCur: 'USD',
+        recvCur: 'EUR',
+        sendOpen: false,
+        recvOpen: false,
+        init() {
+          this.$watch('amount', (v) => {
+            if (typeof v === 'number' && v < 0) this.amount = 0;
+          });
+        },
+        sendCurrencies: ['USD', 'EUR', 'GBP', 'CAD'],
+        recvCurrencies: ['USD', 'EUR', 'GBP', 'JPY', 'AED', 'INR', 'PHP', 'NGN', 'SGD', 'AUD', 'CHF', 'CAD'],
+        feePct: 0.0028,
+        rates: { USD: 1, EUR: 0.9214, GBP: 0.7892, CAD: 1.3598, JPY: 149.62, AED: 3.6725, INR: 83.42, PHP: 58.4, NGN: 1450.0, SGD: 1.3421, AUD: 1.5123, CHF: 0.8845 },
+        get rate() { return this.rates[this.recvCur] / this.rates[this.sendCur]; },
+        get fee() { return (parseFloat(this.amount) || 0) * this.feePct; },
+        get converted() { return Math.max(0, (parseFloat(this.amount) || 0) - this.fee); },
+        get recipient() { return this.converted * this.rate; },
+        get swiftSavings() {
+          const a = parseFloat(this.amount) || 0;
+          return Math.max(0, a * 0.035 + 32 - a * this.feePct);
+        },
+        fmt(v, cur) {
+          return new Intl.NumberFormat('en-US', { style: 'currency', currency: cur, maximumFractionDigits: 2 }).format(v);
+        },
+        fmtRate(r) {
+          return r >= 10 ? r.toFixed(2) : r.toFixed(4);
+        },
+        pickSend(c) {
+          this.sendCur = c;
+          this.sendOpen = false;
+          this.$nextTick(window.refreshIcons);
+        },
+        pickRecv(c) {
+          this.recvCur = c;
+          this.recvOpen = false;
+          this.$nextTick(window.refreshIcons);
+        },
+      }));
+
+      Alpine.data('rateChart', () => ({
+        pair: 'USD/EUR',
+        tf: '24H',
+        locked: false,
+        lockedPair: '',
+        lockedRate: 0,
+        remaining: 47 * 3600 + 59 * 60 + 59,
+        timer: null,
+        series: [],
+        labels: [],
+        stat: { last: '—', high: '—', low: '—', change: '—', changeDir: 'text-gray-500' },
+        hovered: null,
+        hoverLabel: '',
+        hoverVal: '',
+        ttX: 0,
+        ttY: 0,
+        mX: 0,
+        mY: 0,
+        pairs: {
+          'USD/EUR': { base: 0.9214, vol: 0.0012 },
+          'GBP/USD': { base: 1.2684, vol: 0.0015 },
+          'USD/JPY': { base: 149.62, vol: 0.0025 },
+          'USD/AED': { base: 3.6725, vol: 0.00008 },
+        },
+        tfs: { '1H': { points: 60, stepMin: 1 }, '24H': { points: 96, stepMin: 15 }, '7D': { points: 84, stepMin: 120 }, '30D': { points: 120, stepMin: 360 } },
+        get ins() { return { L: 10, R: 528, T: 24, B: 264 }; },
+        get w() { return this.ins.R - this.ins.L; },
+        get h() { return this.ins.B - this.ins.T; },
+        init() { this.refresh(); },
+        decimals() { return this.pairs[this.pair].base >= 10 ? 2 : 4; },
+        gen() {
+          const p = this.pairs[this.pair], t = this.tfs[this.tf];
+          let seed = 7;
+          const seedStr = this.pair + '|' + this.tf;
+          for (const ch of seedStr) seed = (seed * 31 + ch.charCodeAt(0)) >>> 0;
+          const rnd = () => { seed = (seed * 1664525 + 1013904223) >>> 0; return seed / 4294967296; };
+          const n = t.points, data = new Array(n);
+          let v = p.base;
+          for (let i = n - 1; i >= 0; i--) { data[i] = v; v = v / (1 + (rnd() - 0.5) * p.vol * 2); }
+          const labels = [], now = Date.now();
+          for (let i = 0; i < n; i++) {
+            const d = new Date(now - (n - 1 - i) * t.stepMin * 60000);
+            if (this.tf === '7D' || this.tf === '30D') {
+              labels.push(d.toLocaleDateString('en-US', { month: 'short', day: 'numeric' }));
+            } else {
+              labels.push(d.toLocaleTimeString('en-US', { hour: '2-digit', minute: '2-digit', hour12: false }));
+            }
+          }
+          return { data, labels };
+        },
+        refresh() {
+          const { data, labels } = this.gen();
+          this.series = data;
+          this.labels = labels;
+          this.hovered = null;
+          const d = this.decimals();
+          const last = data[data.length - 1], high = Math.max(...data), low = Math.min(...data);
+          const change = ((last - data[0]) / data[0]) * 100;
+          this.stat = {
+            last: last.toFixed(d),
+            high: high.toFixed(d),
+            low: low.toFixed(d),
+            change: (change >= 0 ? '+' : '') + change.toFixed(2) + '%',
+            changeDir: change >= 0 ? 'text-emerald-600' : 'text-red-600',
+          };
+        },
+        get yRange() {
+          const d = this.series;
+          if (!d.length) return { min: 0, max: 1 };
+          let mn = Math.min(...d), mx = Math.max(...d);
+          const pad = (mx - mn) * 0.12 || Math.max(Math.abs(mx), 1) * 0.002;
+          return { min: mn - pad, max: mx + pad };
+        },
+        yOf(v) {
+          const { min, max } = this.yRange;
+          return this.ins.B - ((v - min) / (max - min)) * this.h;
+        },
+        xOf(i) {
+          return this.ins.L + (i / (this.series.length - 1)) * this.w;
+        },
+        get pts() {
+          return this.series.map((v, i) => ({ x: this.xOf(i), y: this.yOf(v), v }));
+        },
+        smoothPath() {
+          const p = this.pts;
+          if (!p.length) return '';
+          if (p.length === 1) return 'M' + p[0].x + ',' + p[0].y;
+          let d = 'M' + p[0].x.toFixed(2) + ',' + p[0].y.toFixed(2);
+          for (let i = 0; i < p.length - 1; i++) {
+            const p0 = p[i - 1] || p[i], p1 = p[i], p2 = p[i + 1], p3 = p[i + 2] || p2;
+            const c1x = p1.x + (p2.x - p0.x) / 6, c1y = p1.y + (p2.y - p0.y) / 6;
+            const c2x = p2.x - (p3.x - p1.x) / 6, c2y = p2.y - (p3.y - p1.y) / 6;
+            d += ' C' + c1x.toFixed(2) + ',' + c1y.toFixed(2) + ' ' + c2x.toFixed(2) + ',' + c2y.toFixed(2) + ' ' + p2.x.toFixed(2) + ',' + p2.y.toFixed(2);
+          }
+          return d;
+        },
+        get linePath() { return this.smoothPath(); },
+        get areaPath() {
+          const p = this.pts;
+          if (!p.length) return '';
+          return this.linePath + ' L' + this.ins.R + ',' + this.ins.B + ' L' + this.ins.L + ',' + this.ins.B + ' Z';
+        },
+        get yTicks() {
+          const { min, max } = this.yRange;
+          const ticks = [];
+          const steps = 8;
+          for (let i = 0; i <= steps; i++) {
+            const t = min + (max - min) * (i / steps);
+            ticks.push({ y: this.yOf(t), label: t.toFixed(this.decimals()) });
+          }
+          return ticks;
+        },
+        get xTicks() {
+          const n = this.series.length;
+          if (!n) return [];
+          const count = 9;
+          const step = Math.max(1, Math.round((n - 1) / (count - 1)));
+          const ticks = [];
+          for (let i = 0; i < n; i += step) ticks.push({ x: this.xOf(i), label: this.labels[i] });
+          const last = this.xOf(n - 1);
+          if (ticks.length && ticks[ticks.length - 1].x !== last) ticks.push({ x: last, label: this.labels[n - 1] });
+          return ticks;
+        },
+        get tickMarkup() {
+          let s = '';
+          for (const t of this.yTicks) {
+            s += '<line x1="' + this.ins.L + '" x2="' + this.ins.R + '" y1="' + t.y.toFixed(2) + '" y2="' + t.y.toFixed(2) + '" stroke="#E5E7EB" stroke-dasharray="2 2"/>';
+          }
+          return s;
+        },
+        get yLabels() {
+          return this.yTicks.map(t => ({ top: ((t.y / 300) * 100).toFixed(2), label: t.label }));
+        },
+        get xLabels() {
+          return this.xTicks.map(t => ({ left: ((t.x / 600) * 100).toFixed(2), label: t.label }));
+        },
+        onMove(e) { this.pointAt(e.clientX, e.clientY, false); },
+        onTouch(e) {
+          const t = e.touches[0] || e.changedTouches[0];
+          if (t) this.pointAt(t.clientX, t.clientY, true);
+        },
+        onTouchStart(e) { this.onTouch(e); },
+        onTouchEnd() {},
+        pointAt(clientX, clientY, isTouch) {
+          const svg = this.$refs.chart;
+          const rect = svg.getBoundingClientRect();
+          if (!rect.width || !rect.height) return;
+          const scaleX = 600 / rect.width;
+          const n = this.series.length;
+          const svgX = (clientX - rect.left) * scaleX;
+          let idx = Math.round(((svgX - this.ins.L) / this.w) * (n - 1));
+          idx = Math.max(0, Math.min(n - 1, idx));
+          const p = this.pts[idx];
+          this.hovered = idx;
+          this.hoverLabel = this.labels[idx];
+          this.hoverVal = this.pair + '  ' + this.fmtRateNum(p.v);
+          this.mX = Math.max(0, Math.min((p.x / 600) * rect.width, rect.width));
+          this.mY = Math.max(0, Math.min((p.y / 300) * rect.height, rect.height));
+          this.ttX = (clientX - rect.left) + 16;
+          this.ttY = (clientY - rect.top) - (isTouch ? 76 : 14);
+          this.ttX = Math.max(4, Math.min(this.ttX, rect.width - 140));
+          this.ttY = Math.max(4, Math.min(this.ttY, rect.height - 56));
+        },
+        onLeave() { this.hovered = null; },
+        get tooltipStyle() { return 'transform: translate3d(' + this.ttX + 'px,' + this.ttY + 'px,0)'; },
+        get markerStyle() { return 'transform: translate3d(' + this.mX + 'px,' + this.mY + 'px,0) translate(-50%,-50%)'; },
+        get midVal() {
+          if (!this.series.length) return '—';
+          const v = this.hovered !== null ? this.series[this.hovered] : this.series[this.series.length - 1];
+          return this.fmtRateNum(v);
+        },
+        get midChg() {
+          if (!this.series.length || !this.series[0]) return 0;
+          const v = this.hovered !== null ? this.series[this.hovered] : this.series[this.series.length - 1];
+          return ((v - this.series[0]) / this.series[0]) * 100;
+        },
+        setPair(p) {
+          if (p === this.pair) return;
+          this.pair = p;
+          this.refresh();
+          this.$nextTick(window.refreshIcons);
+        },
+        setTf(t) {
+          if (t === this.tf) return;
+          this.tf = t;
+          this.refresh();
+          this.$nextTick(window.refreshIcons);
+        },
+        fmtRateNum(r) { return r >= 10 ? r.toFixed(2) : r.toFixed(4); },
+        lockRate() {
+          if (this.locked) return;
+          this.locked = true;
+          this.lockedPair = this.pair;
+          this.lockedRate = this.pairs[this.pair].base;
+          this.remaining = 47 * 3600 + 59 * 60 + 59;
+          this.timer = setInterval(() => { if (this.remaining > 0) this.remaining--; }, 1000);
+          this.$nextTick(window.refreshIcons);
+        },
+        release() {
+          this.locked = false;
+          clearInterval(this.timer);
+          this.timer = null;
+          this.remaining = 47 * 3600 + 59 * 60 + 59;
+          this.$nextTick(window.refreshIcons);
+        },
+        get countdown() {
+          const h = Math.floor(this.remaining / 3600);
+          const m = Math.floor((this.remaining % 3600) / 60);
+          const s = this.remaining % 60;
+          const pad = (n) => String(n).padStart(2, '0');
+          return pad(h) + ':' + pad(m) + ':' + pad(s);
+        },
+      }));
+
+      Alpine.data('sandbox', () => ({
+        tab: 'USD',
+        copied: '',
+        accounts: {
+          USD: {
+            label: 'USD Account',
+            currency: 'USD',
+            symbol: '$',
+            balance: 24830.0,
+            settledToday: 12840,
+            cardExpiry: '09/28',
+            details: [
+              { label: 'Routing Number (ACH)', value: '026073150' },
+              { label: 'Account Number', value: '8310004567' },
+              { label: 'SWIFT / BIC', value: 'AEQSUS33' },
+              { label: 'Account Type', value: 'Checking · Multi-currency' },
+              { label: 'Bank Address', value: 'New York, NY, United States' },
+            ],
+            transactions: [
+              { id: 'TX-88214', name: 'Wire — Meridian Capital Ltd', method: 'SWIFT · GBP', date: 'Jul 28, 11:42', amount: 4250.0, dir: 'out', status: 'Completed' },
+              { id: 'TX-88209', name: 'ACH Payout — Stripe, Inc.', method: 'ACH · USD', date: 'Jul 27, 09:15', amount: 12840.22, dir: 'in', status: 'Completed' },
+              { id: 'TX-88197', name: 'Card — AWS EMEA', method: 'Virtual · ••4471', date: 'Jul 26, 18:03', amount: 312.4, dir: 'out', status: 'Completed' },
+              { id: 'TX-88186', name: 'FX Conversion — USD → EUR', method: 'Mid-market 0.9214', date: 'Jul 25, 07:30', amount: 5000.0, dir: 'out', status: 'Settled' },
+            ],
+          },
+          EUR: {
+            label: 'EUR Account',
+            currency: 'EUR',
+            symbol: '€',
+            balance: 18420.5,
+            settledToday: 9340,
+            cardExpiry: '12/27',
+            details: [
+              { label: 'IBAN', value: 'DE89 3704 0044 0532 0130 00' },
+              { label: 'BIC', value: 'AEQSDE31' },
+              { label: 'Account Type', value: 'Settling · SEPA' },
+              { label: 'Bank Address', value: 'Frankfurt am Main, Germany' },
+              { label: 'Clearing', value: 'SEPA · SEPA Instant' },
+            ],
+            transactions: [
+              { id: 'TX-88211', name: 'SEPA Credit — Bundesbank Ref', method: 'SEPA · EUR', date: 'Jul 28, 08:12', amount: 1800.0, dir: 'in', status: 'Completed' },
+              { id: 'TX-88198', name: 'SEPA Instant — Siemens AG', method: 'SEPA-INST', date: 'Jul 27, 16:44', amount: 4200.0, dir: 'in', status: 'Completed' },
+              { id: 'TX-88190', name: 'Card — Lufthansa Group', method: 'Virtual · ••4471', date: 'Jul 26, 13:27', amount: 640.25, dir: 'out', status: 'Completed' },
+              { id: 'TX-88180', name: 'FX Conversion — EUR → GBP', method: 'Mid-market 0.8560', date: 'Jul 25, 10:02', amount: 2750.0, dir: 'out', status: 'Settled' },
+            ],
+          },
+          GBP: {
+            label: 'GBP Account',
+            currency: 'GBP',
+            symbol: '£',
+            balance: 12940.75,
+            settledToday: 6875,
+            cardExpiry: '06/28',
+            details: [
+              { label: 'Sort Code', value: '04-00-75' },
+              { label: 'Account Number', value: '12345678' },
+              { label: 'IBAN', value: 'GB29 AEQS 0400 7512 3456 78' },
+              { label: 'Account Type', value: 'Settling · Faster Payments' },
+              { label: 'Bank Address', value: 'London, United Kingdom' },
+            ],
+            transactions: [
+              { id: 'TX-88216', name: 'Faster Payment — HMRC Ref', method: 'FPS · GBP', date: 'Jul 28, 12:05', amount: 5230.0, dir: 'out', status: 'Completed' },
+              { id: 'TX-88203', name: 'CHAPS — Knight Frank LLP', method: 'CHAPS · GBP', date: 'Jul 27, 14:50', amount: 11500.0, dir: 'in', status: 'Completed' },
+              { id: 'TX-88192', name: 'Card — Virgin Atlantic', method: 'Virtual · ••4471', date: 'Jul 26, 09:38', amount: 289.0, dir: 'out', status: 'Completed' },
+              { id: 'TX-88184', name: 'FX Conversion — GBP → AED', method: 'Mid-market 4.6538', date: 'Jul 25, 15:20', amount: 3400.0, dir: 'out', status: 'Settled' },
+            ],
+          },
+        },
+        get current() { return this.accounts[this.tab]; },
+        setTab(k) { this.tab = k; this.copied = ''; this.$nextTick(window.refreshIcons); },
+        copy(value, label) {
+          const done = () => { this.copied = label; setTimeout(() => { if (this.copied === label) this.copied = ''; }, 1600); };
+          if (navigator.clipboard && window.isSecureContext) {
+            navigator.clipboard.writeText(value).then(done).catch(() => this.fallbackCopy(value, done));
+          } else {
+            this.fallbackCopy(value, done);
+          }
+        },
+        fallbackCopy(text, done) {
+          const ta = document.createElement('textarea');
+          ta.value = text;
+          ta.style.position = 'fixed';
+          ta.style.opacity = '0';
+          document.body.appendChild(ta);
+          ta.select();
+          try { document.execCommand('copy'); } catch (e) {}
+          document.body.removeChild(ta);
+          done();
+        },
+      }));
+
+      Alpine.data('savings', () => ({
+        volume: 120000,
+        feePct: 0.0028,
+        bankFeePct: 0.035,
+        get aequisFee() { return this.volume * this.feePct; },
+        get bankFee() { return this.volume * this.bankFeePct + 35; },
+        get monthlySave() { return Math.max(0, this.bankFee - this.aequisFee); },
+        get annualSave() { return this.monthlySave * 12; },
+        get aequisPct() { return Math.min(100, Math.round((this.aequisFee / this.bankFee) * 100)); },
+        fmt(v) { return '$' + Math.round(v).toLocaleString('en-US'); },
+        fmtRate(r) { return (r * 100).toFixed(2) + '%'; },
+      }));
+    });
+
+    window.addEventListener('load', () => {
+      window.refreshIcons();
+    });
+  </script>
+  <a href="https://github.com/tahmina-devv" class="site-credit" target="_blank" rel="noopener noreferrer">made by tahmina</a>
+  <style>
+    .site-credit {
+      position: fixed;
+      left: 28px;
+      bottom: 31px;
+      z-index: 998;
+      color: #172b2b;
+      font-size: 15px;
+      font-weight: 750;
+      letter-spacing: 0.035em;
+      text-decoration: underline;
+      text-decoration-color: rgba(23, 43, 43, 0.92);
+      text-underline-offset: 3px;
+      transition: color 0.2s ease, opacity 0.2s ease;
+      opacity: 1;
+    }
+  </style>
+</body>
+</html>
